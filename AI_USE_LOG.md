@@ -27,9 +27,15 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
 - Checked for secrets, copied assets, misleading data and unsupported claims (removed a "works offline" claim).
 - Wrote `docs/SUBMISSION_CHECKLIST.md` and `docs/KEY_FUNCTIONS.md` (with a 3-question quiz).
 
+### Git and GitHub (Dec 17, 2026, at the user's request)
+
+- Initialized git with the user's GitHub noreply email (repo-local config only), committed, and created the
+  **public** repo <https://github.com/NotMe22221/ClickProof> with the user's logged-in GitHub CLI, then pushed.
+  The user chose public.
+
 ## What Claude did NOT do
 
-- Did not publish, deploy, push, create a repository, create accounts, submit to Devpost or spend money.
+- Did not deploy a live site, create accounts, submit to Devpost or spend money.
 
 ## What you (the student) must do yourself
 
@@ -40,6 +46,7 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
 - **Check other browsers/devices:** not yet tested in Safari, Firefox, or on real touchscreens.
 - **Write in your own voice:** the Devpost description, "How we used it" (your real results only), "What we
   learned", and the video narration.
-- **Record the demo video** and **deploy** (README has the steps), then submit before Jan 17, 2027, 4:00 PM CST.
+- **Record the demo video** and **deploy** a live link (README has the steps), then submit before Jan 17, 2027,
+  4:00 PM CST.
 - Keep the AI credit in the README and Devpost description (the rules ask you to name tools you didn't make).
 - Add any changes you make yourself to this log so it stays accurate.

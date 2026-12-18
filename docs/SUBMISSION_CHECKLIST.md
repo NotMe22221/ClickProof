@@ -12,13 +12,13 @@ Legend: ✅ done and checked · ⬜ you must do it · ⚠️ needs your judgment
 | 1 | High school or college student, 13 or older | ⬜ | You confirm this when you register on Devpost. |
 | 2 | Solo or a team of up to 4; everyone on one team only; add every teammate to the submission | ⬜ | Devpost submission's team list. |
 | 3 | Not in an excluded country/territory (Brazil, Crimea, Cuba, Iran, North Korea, Quebec, Russia) | ⬜ | Your own eligibility. |
-| 4 | Built during the hackathon (after Dec 13, 2026 11:00 PM CST); no code, design or content made before the start | ✅ | All files were created Dec 17, 2026 (file timestamps; `PLAN.md`; `AI_USE_LOG.md`). Once you push to GitHub, the commit dates show it too. |
+| 4 | Built during the hackathon (after Dec 13, 2026 11:00 PM CST); no code, design or content made before the start | ✅ | All files were created Dec 17, 2026 (`PLAN.md`; `AI_USE_LOG.md`; the first GitHub commit is dated Dec 17, 2026). |
 | 5 | Name anything you didn't create and what you used it for | ✅ / ⬜ | README "Credits" lists libraries, the Vite template and Claude. ⬜ Copy this into the Devpost description. |
 | 6 | Not a reskin of a template or someone else's repo | ✅ | Only the empty Vite starter was used; all app code is new (`src/`). |
 | 7 | One project submitted on Devpost before **Jan 17, 2027, 4:00 PM CST** | ⬜ | Devpost "My projects" shows it submitted. |
 | 8 | Project description: what it does, who it is for, how to try it | ⚠️ | Draft in README "Devpost description". ⬜ Rewrite in your own words and add your real test results. |
 | 9 | Website or live link where judges can open it | ⬜ | Deploy `dist/` (README "Deploy as a static site"), open the link in a private window and run one tester through it. |
-| 10 | Public GitHub/GitLab/Replit code link with a README that has setup steps | ⬜ / ✅ | README has setup steps ✅. ⬜ Create the public repo and push (not done by Claude). |
+| 10 | Public GitHub/GitLab/Replit code link with a README that has setup steps | ✅ | <https://github.com/NotMe22221/ClickProof> (public, pushed Dec 17, 2026). README has setup steps. Push again after any changes. |
 | 11 | If a private API key is needed, give a test key or recorded path | ✅ | Not applicable: no keys, no accounts. |
 | 12 | Respectful conduct; nothing illegal, harmful, or that attacks systems | ✅ | The app only reads files the user picks and stores them locally. |
 | 13 | Don't hide who built it | ⬜ | Put your name(s) on the Devpost submission; the README can list them too. |
@@ -75,5 +75,5 @@ final code.
 **Not verified**
 - Safari, Firefox, iPad/Android touch input, very tall screenshots.
 - The CSV download button by hand (logic is unit-tested).
-- The deployed site (nothing deployed yet).
+- The deployed site (nothing deployed yet; the code is on GitHub but there is no live link).
 - How first-time testers understand the instructions (needs real people).

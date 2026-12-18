@@ -14,7 +14,7 @@ they took.
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com/) (submission period: Dec 13, 2026 11:00 PM CST
 to Jan 17, 2027 4:00 PM CST).
 
-**Live link:** _add after you deploy_ · **Video:** _add after you record_
+**Code:** <https://github.com/NotMe22221/ClickProof> · **Live link:** _add after you deploy_ · **Video:** _add after you record_
 
 ---
 
@@ -143,7 +143,7 @@ environment variables and no secrets. Pick any static host, for example:
 
 **Cloudflare Pages:** connect the repo, build command `npm run build`, output directory `dist`.
 
-Nothing has been deployed yet. Syntax Hacks requires a live link and a public code link with this README.
+The code is public at <https://github.com/NotMe22221/ClickProof>. Nothing has been deployed yet: Syntax Hacks also requires a live link.
 
 ## Credits
 
