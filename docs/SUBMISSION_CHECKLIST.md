@@ -17,7 +17,7 @@ Legend: ✅ done and checked · ⬜ you must do it · ⚠️ needs your judgment
 | 6 | Not a reskin of a template or someone else's repo | ✅ | Only the empty Vite starter was used; all app code is new (`src/`). |
 | 7 | One project submitted on Devpost before **Jan 17, 2027, 4:00 PM CST** | ⬜ | Devpost "My projects" shows it submitted. |
 | 8 | Project description: what it does, who it is for, how to try it | ⚠️ | Draft in README "Devpost description". ⬜ Rewrite in your own words and add your real test results. |
-| 9 | Website or live link where judges can open it | ⬜ | Deploy `dist/` (README "Deploy as a static site"), open the link in a private window and run one tester through it. |
+| 9 | Website or live link where judges can open it | ✅ | <https://clickproof-seven.vercel.app> (Vercel production, deployed Dec 17, 2026). Opens without login; a tester run worked there. Pushes to `main` redeploy it. ⬜ Open it in a private window yourself before submitting. |
 | 10 | Public GitHub/GitLab/Replit code link with a README that has setup steps | ✅ | <https://github.com/NotMe22221/ClickProof> (public, pushed Dec 17, 2026). README has setup steps. Push again after any changes. |
 | 11 | If a private API key is needed, give a test key or recorded path | ✅ | Not applicable: no keys, no accounts. |
 | 12 | Respectful conduct; nothing illegal, harmful, or that attacks systems | ✅ | The app only reads files the user picks and stores them locally. |
@@ -75,5 +75,5 @@ final code.
 **Not verified**
 - Safari, Firefox, iPad/Android touch input, very tall screenshots.
 - The CSV download button by hand (logic is unit-tested).
-- The deployed site (nothing deployed yet; the code is on GitHub but there is no live link).
+- The live site was checked in one Chromium-based browser only (setup, one tester, results).
 - How first-time testers understand the instructions (needs real people).

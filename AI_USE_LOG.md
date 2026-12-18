@@ -33,9 +33,15 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
   **public** repo <https://github.com/NotMe22221/ClickProof> with the user's logged-in GitHub CLI, then pushed.
   The user chose public.
 
+### Vercel (Dec 17, 2026, at the user's request)
+
+- After the user confirmed, deployed to Vercel production with the user's logged-in Vercel CLI (via `npx`, no global
+  install) as project `clickproof` on the team "Karthik's projects": <https://clickproof-seven.vercel.app>.
+  Linking also connected the GitHub repo, so pushes to `main` redeploy. Checked the live site with one tester run.
+
 ## What Claude did NOT do
 
-- Did not deploy a live site, create accounts, submit to Devpost or spend money.
+- Did not create accounts, submit to Devpost or spend money.
 
 ## What you (the student) must do yourself
 
@@ -46,7 +52,6 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
 - **Check other browsers/devices:** not yet tested in Safari, Firefox, or on real touchscreens.
 - **Write in your own voice:** the Devpost description, "How we used it" (your real results only), "What we
   learned", and the video narration.
-- **Record the demo video** and **deploy** a live link (README has the steps), then submit before Jan 17, 2027,
-  4:00 PM CST.
+- **Record the demo video**, then submit before Jan 17, 2027, 4:00 PM CST.
 - Keep the AI credit in the README and Devpost description (the rules ask you to name tools you didn't make).
 - Add any changes you make yourself to this log so it stays accurate.
