@@ -1,9 +1,17 @@
 # ClickProof
 
+**Try it now: <https://clickproof-seven.vercel.app>** · Code: <https://github.com/NotMe22221/ClickProof> · Video: _add after you upload it_
+
 **A first-click test for startup founders, on one laptop.** Load a screenshot of your own page, write one task
 (for example *"Start your first free project"*), draw a box over the right place to click, then hand the laptop to
 five people. ClickProof shows where each person clicked first, how many found the target, who gave up and how long
 they took.
+
+![ClickProof home screen: "Can people find where to start?" with a Set up my test button](docs/img/home.png)
+
+**Try it in 2 minutes:** open the live link, press **Set up my test**, load any screenshot of your own page, type a
+task, drag a box over the right spot, press **Start testers on Test A** and play the tester yourself. Then press
+**End session** → **I'm the founder, show results**.
 
 - No accounts, no API keys, no backend. Screenshots are read by your browser and stay in it.
 - Testers never see the target, the founder controls or anyone else's answers.
@@ -13,8 +21,6 @@ they took.
 
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com/) (submission period: Dec 13, 2026 11:00 PM CST
 to Jan 17, 2027 4:00 PM CST).
-
-**Code:** <https://github.com/NotMe22221/ClickProof> · **Live link:** <https://clickproof-seven.vercel.app> · **Video:** _add after you record_
 
 ---
 
@@ -104,7 +110,7 @@ through the three most important functions.
 
 ## Tests
 
-`npm test` runs 43 tests (Vitest + Testing Library + jsdom):
+`npm test` runs 46 tests (Vitest + Testing Library + jsdom):
 
 - **Clicks at edges:** corners give exactly 0 and 1, sub-pixel overshoot is clamped, border clicks are hits, a target
   touching the image edge still catches a corner click.
@@ -193,7 +199,7 @@ button. The app ships empty: no sample data, only what your testers do.
 even in a background tab), keeping the handoff screen neutral, and measuring clicks on the image itself so they
 survive resizing and scrolling.
 
-**Accomplishments.** It needs no accounts or backend, and 43 automated tests cover edge clicks, resizing, empty
+**Accomplishments.** It needs no accounts or backend, and 46 automated tests cover edge clicks, resizing, empty
 states, give-ups and the timer.
 
 **What we learned.** _(write your own)_

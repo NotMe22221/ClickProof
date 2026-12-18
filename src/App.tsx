@@ -153,19 +153,6 @@ function Home(props: { hasData: boolean; onSetup: () => void; onResults: () => v
         right spot, and hand your laptop to a few people. You see where they clicked first, how many found it, who
         gave up and how long it took.
       </p>
-      {!props.hasData && (
-        <div className="card empty-state" data-testid="home-empty">
-          <p>
-            <strong>Nothing here yet.</strong> You'll need a screenshot of your own page (PNG, JPEG or WebP) and one
-            task for testers, like “Start your first free project”.
-          </p>
-        </div>
-      )}
-      <ul className="facts">
-        <li>No accounts, no API keys, no server. Screenshots stay in this browser.</li>
-        <li>Testers never see the target, the controls or anyone else's answers.</li>
-        <li>Clicks are not sales: this checks findability, not demand.</li>
-      </ul>
       <div className="actions">
         <button type="button" className="primary big" onClick={props.onSetup}>
           {props.hasData ? 'Continue my test' : 'Set up my test'}
@@ -176,6 +163,31 @@ function Home(props: { hasData: boolean; onSetup: () => void; onResults: () => v
           </button>
         )}
       </div>
+      {!props.hasData && (
+        <div className="card empty-state" data-testid="home-empty">
+          <p>
+            <strong>Nothing here yet.</strong> You'll need a screenshot of your own page (PNG, JPEG or WebP) and one
+            task for testers, like “Start your first free project”.
+          </p>
+        </div>
+      )}
+      <ol className="steps" aria-label="How it works">
+        <li>
+          <strong>Set up.</strong> Load your screenshot, write the task and drag a box over the right spot.
+        </li>
+        <li>
+          <strong>Hand over.</strong> Each tester reads the task, presses Begin and clicks once, or says they can't
+          find it.
+        </li>
+        <li>
+          <strong>See it.</strong> Every first click lands on your screenshot, next to hits, give-ups and median time.
+        </li>
+      </ol>
+      <ul className="facts">
+        <li>No accounts, no API keys, no server. Screenshots stay in this browser.</li>
+        <li>Testers never see the target, the controls or anyone else's answers.</li>
+        <li>Clicks are not sales: this checks findability, not demand.</li>
+      </ul>
       {props.hasData && (
         <p>
           <button type="button" className="danger" onClick={props.onDelete}>

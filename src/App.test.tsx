@@ -102,6 +102,14 @@ describe('ClickProof app', () => {
     expect(within(stats).getByText('Missed').nextSibling).toHaveTextContent('1')
     expect(within(stats).getByText('Median time to click').nextSibling).toHaveTextContent('3.3 s') // (2.5 + 4.0) / 2
     expect(screen.getAllByTestId('click-dot')).toHaveLength(2)
+    expect(screen.getByTestId('headline-A')).toHaveTextContent(
+      '1 of 3 testers clicked the target first. 1 clicked somewhere else. 1 gave up.',
+    )
+    // Dots are numbered like the table rows; tester 2 gave up, so the dots are testers 1 and 3.
+    expect(screen.getAllByTestId('click-dot').map((d) => d.getAttribute('title')?.split(':')[0])).toEqual([
+      'Tester 1',
+      'Tester 3',
+    ])
   })
 
   it('ignores clicks before Begin', async () => {

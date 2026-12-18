@@ -36,14 +36,14 @@ Legend: ✅ done and checked · ⬜ you must do it · ⚠️ needs your judgment
 | Criterion | What to show |
 | --- | --- |
 | Real problem | A real founder page (yours) and real tester results: what they missed and what you'd change. |
-| The build | Live link works; 43 tests pass; coordinate math explained (README + `docs/KEY_FUNCTIONS.md`). |
+| The build | Live link works; 46 tests pass; coordinate math explained (README + `docs/KEY_FUNCTIONS.md`). |
 | Originality | Single-device, no-account first-click testing with a neutral handoff and honest "clicks are not sales" framing. |
 | The demo | A judge can open the link, press "Set up my test" and understand it from the empty state. |
 
 ## Pre-submission review (Dec 17, 2026)
 
 **Checks run**
-- `npm test`: 43 tests in 5 files, all passing.
+- `npm test`: 46 tests in 5 files, all passing (was 43 before the judging pass).
 - `npm run build`: passes. Output: `index.html`, 1 JS (~240 kB, ~75 kB gzipped), 1 CSS, favicon.
 - `npm run lint`: no warnings.
 - `npm audit`: 0 vulnerabilities.

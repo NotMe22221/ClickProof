@@ -1,5 +1,5 @@
 import { pct } from '../lib/geometry'
-import { classify, formatSeconds, summarize } from '../lib/stats'
+import { classify, formatSeconds, headline, summarize } from '../lib/stats'
 import type { Study, TesterResponse, TestVariant } from '../lib/types'
 import { VARIANT_IDS } from '../lib/types'
 import { ScreenshotFrame } from './ScreenshotFrame'
@@ -51,18 +51,22 @@ export function Results({ study, onDownloadCsv, onSetup }: Props) {
 
 function VariantResults({ variant, responses }: { variant: TestVariant; responses: TesterResponse[] }) {
   const s = summarize(responses, variant.target)
-  const clicks = responses.filter((r) => r.kind === 'click' && r.point)
+  const line = headline(s)
 
   return (
     <article className="card variant-result" aria-labelledby={`r-${variant.id}`}>
       <h3 id={`r-${variant.id}`}>Test {variant.id}</h3>
       <p className="muted">Task: “{variant.task || '(no task written)'}”</p>
 
-      {s.attempts === 0 ? (
+      {line === null ? (
         <p className="empty" data-testid={`empty-${variant.id}`}>
           No responses yet. Run a session to collect first clicks.
         </p>
-      ) : null}
+      ) : (
+        <p className="headline" data-testid={`headline-${variant.id}`}>
+          {line}
+        </p>
+      )}
 
       <dl className="stats" data-testid={`stats-${variant.id}`}>
         <div>
@@ -102,19 +106,20 @@ function VariantResults({ variant, responses }: { variant: TestVariant; response
               }}
             />
           )}
-          {clicks.map((r, i) => {
+          {responses.map((r, i) => {
+            // Numbered like the table below, so a dot can be matched to its row.
+            if (r.kind !== 'click' || !r.point) return null
             const c = classify(r, variant.target)
+            const label = `Tester ${i + 1}: ${c === 'hit' ? 'hit' : 'miss'}, ${formatSeconds(r.timeMs)}`
             return (
               <span
                 key={r.id}
                 className={`dot ${c}`}
                 data-testid="click-dot"
-                title={`${c === 'hit' ? 'Hit' : 'Miss'} · ${formatSeconds(r.timeMs)}`}
-                style={{ left: pct(r.point!.x), top: pct(r.point!.y) }}
+                title={label}
+                style={{ left: pct(r.point.x), top: pct(r.point.y) }}
               >
-                <span className="sr-only">
-                  Click {i + 1}: {c}
-                </span>
+                <span className="sr-only">{label}</span>
               </span>
             )
           })}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatSeconds, median, summarize } from './stats'
+import { formatSeconds, headline, median, summarize } from './stats'
 import type { TesterResponse } from './types'
 
 const target = { x: 0.4, y: 0.4, w: 0.2, h: 0.2 }
@@ -55,5 +55,18 @@ describe('summarize', () => {
 
   it('formats seconds with one decimal', () => {
     expect(formatSeconds(2450)).toBe('2.5 s')
+  })
+})
+
+describe('headline', () => {
+  it('says nothing when nobody has answered', () => {
+    expect(headline(summarize([], target))).toBeNull()
+  })
+  it('sums up hits, misses and give-ups in plain words', () => {
+    const s = summarize([click(0.5, 0.5, 1000), click(0.5, 0.5, 2000), click(0.9, 0.9, 1500), giveUp(9000)], target)
+    expect(headline(s)).toBe('2 of 4 testers clicked the target first. 1 clicked somewhere else. 1 gave up.')
+  })
+  it('uses the singular for one tester and skips zero counts', () => {
+    expect(headline(summarize([click(0.5, 0.5, 1000)], target))).toBe('1 of 1 tester clicked the target first.')
   })
 })

@@ -235,8 +235,16 @@ input[type='number'] {
   color: var(--muted);
 }
 
+.steps {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.4rem;
+  margin: 1.5rem 0 1rem;
+}
+
 .facts {
   padding-left: 1.2rem;
+  color: var(--muted);
 }
 
 /* ---------- screenshot + overlays ---------- */
@@ -465,6 +473,12 @@ input[type='number'] {
   .result-grid.two {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.headline {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
 }
 
 .stats {

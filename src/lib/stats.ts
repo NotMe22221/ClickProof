@@ -61,3 +61,16 @@ export function formatSeconds(ms: number | null): string {
   if (ms === null) return '—'
   return `${(ms / 1000).toFixed(1)} s`
 }
+
+/**
+ * One plain sentence for the top of a test's results, e.g.
+ * "2 of 5 testers clicked the target first. 2 clicked somewhere else. 1 gave up."
+ * Null when nobody has answered yet, so the screen never shows invented numbers.
+ */
+export function headline(s: Summary): string | null {
+  if (s.attempts === 0) return null
+  const parts = [`${s.hits} of ${s.attempts} ${s.attempts === 1 ? 'tester' : 'testers'} clicked the target first.`]
+  if (s.misses > 0) parts.push(`${s.misses} clicked somewhere else.`)
+  if (s.giveUps > 0) parts.push(`${s.giveUps} gave up.`)
+  return parts.join(' ')
+}
