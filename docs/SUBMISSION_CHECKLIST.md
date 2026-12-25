@@ -1,5 +1,8 @@
 # Syntax Hacks 2026: submission checklist for ClickProof
 
+> Written for the original one-laptop version. Since then the README material it mentions (Devpost draft, video script,
+> static hosting steps) has moved to [HACKATHON.md](HACKATHON.md).
+
 Rules read on Dec 17, 2026 from <https://syntax-hacks-2026.devpost.com/rules>, the overview page and
 <https://syntax-hacks-2026.devpost.com/details/dates>. Re-check them before submitting in case they change.
 

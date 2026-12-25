@@ -2,6 +2,10 @@
 
 If a judge asks "how does it work?", these three answers cover it.
 
+These describe the original one-laptop mode, and all three still run in both modes. With a server, `isHit` runs on
+the server instead (`server/store.ts`), so a tester's page never knows the target. `TesterRun` now also shows the
+five-second and preference tests; steps 1 to 4 below are the first-click test.
+
 ---
 
 ## 1. `toNormalized(clientX, clientY, box)` in `src/lib/geometry.ts`

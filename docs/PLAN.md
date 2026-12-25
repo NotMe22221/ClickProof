@@ -1,5 +1,8 @@
 # ClickProof: plan and build-window check
 
+> Written for the original one-laptop version. Since then the README material it mentions (Devpost draft, video script,
+> static hosting steps) has moved to [HACKATHON.md](HACKATHON.md).
+
 ## Build window (checked Dec 17, 2026)
 
 Source: <https://syntax-hacks-2026.devpost.com/details/dates> and <https://syntax-hacks-2026.devpost.com/rules>
@@ -31,7 +34,7 @@ Other rules that matter:
 ## Still to do (owner: the student)
 
 - [ ] Try it with 5 real people on your own site's screenshot; note what confused them.
-- [ ] Work through `docs/SUBMISSION_CHECKLIST.md`.
+- [ ] Work through `SUBMISSION_CHECKLIST.md`.
 - [ ] Check in Safari/Firefox and on a touchscreen if you can.
 - [ ] Rewrite the Devpost description in your own words; fill in "What we learned".
 - [ ] Record the 90-second video (script in README).

@@ -4,7 +4,7 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
 
 ## What Claude did
 
-- Read the Syntax Hacks rules and schedule pages and confirmed the build window (see `PLAN.md`).
+- Read the Syntax Hacks rules and schedule pages and confirmed the build window (see `docs/PLAN.md`).
 - Scaffolded the project with the official `create-vite` React + TypeScript template, then replaced the template
   content.
 - Wrote all application code in `src/`: coordinate math, stats, storage, image loading, CSV export, and the setup,
@@ -38,6 +38,22 @@ Tool: Claude (Anthropic), in Claude Code. Date: Dec 17, 2026 (during the Syntax 
 - After the user confirmed, deployed to Vercel production with the user's logged-in Vercel CLI (via `npx`, no global
   install) as project `clickproof` on the team "Karthik's projects": <https://clickproof-seven.vercel.app>.
   Linking also connected the GitHub repo, so pushes to `main` redeploy. Checked the live site with one tester run.
+
+### Open-source, self-hosted version (Dec 25, 2026, at the user's request)
+
+On the branch `opensource/shareable-tests` only. `main` and the live Vercel site were not touched.
+
+- Claude chose the design and wrote all of it: the server in `server/` (API, SQLite storage, upload checks, rate
+  limits), the tester link and founder results pages, publishing, the five-second and preference tests, the follow-up
+  question, keyboard and touch support, and their tests.
+- Claude wrote the Dockerfile, `docker-compose.yml`, CI workflow, issue templates, `README.md` (rewritten),
+  `CONTRIBUTING.md`, `SECURITY.md`, `docs/SELF_HOSTING.md` and `docs/HOW_IT_MEASURES.md`. It moved the hackathon text
+  from the README to `docs/HACKATHON.md`, and `PLAN.md` into `docs/`. The MIT license was requested by the user.
+- Claude ran the automated tests (99 passing), lint and build, and used a scripted Chromium browser against the real
+  server and the Docker container: publish, answer from a simulated phone by touch and from a desktop by keyboard, check
+  that both clicks sit in the right place, close, and delete. The screenshots used were generated pictures, not shipped.
+- No real people have tested this version, and it was not tried in Safari, in Firefox or on a real phone.
+- `vercel.json` was added only to stop Vercel from deploying this branch.
 
 ## What Claude did NOT do
 

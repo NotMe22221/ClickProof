@@ -1,5 +1,8 @@
 # ClickProof: judging review (Syntax Hacks 2026)
 
+> Written for the original one-laptop version. Since then the README material it mentions (Devpost draft, video script,
+> static hosting steps) has moved to [HACKATHON.md](HACKATHON.md).
+
 Checked against the Devpost overview and rules on Dec 17, 2026 (read in a browser; Devpost blocks plain fetches).
 Scores are an honest guess out of 5, not a prediction.
 
