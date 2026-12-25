@@ -2,10 +2,22 @@
   "name": "clickproof",
   "private": true,
   "version": "0.1.0",
+  "description": "Open-source, self-hosted first-click, five-second and preference tests. Send a link, see where people click.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotMe22221/ClickProof.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
+    "dev:web": "vite --mode server",
+    "dev:server": "node --watch --disable-warning=ExperimentalWarning server/main.ts --api-only",
     "build": "tsc -b && vite build",
+    "start": "node --disable-warning=ExperimentalWarning server/main.ts",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run"

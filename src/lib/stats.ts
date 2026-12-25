@@ -1,4 +1,4 @@
-import { isHit, isUsableRect } from './geometry'
+import { isHit, isUsableRect } from './geometry.ts'
 import type { NormRect, TesterResponse } from './types'
 
 export interface Summary {
@@ -23,6 +23,7 @@ export function median(values: number[]): number | null {
 
 export function classify(r: TesterResponse, target: NormRect | null): 'hit' | 'miss' | 'giveup' {
   if (r.kind === 'giveup' || !r.point) return 'giveup'
+  if (r.result) return r.result
   return isUsableRect(target) && isHit(r.point, target) ? 'hit' : 'miss'
 }
 

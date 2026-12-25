@@ -1,4 +1,4 @@
-import type { NormPoint, NormRect } from './types'
+import type { NormPoint, NormRect } from './types.ts'
 
 /** The parts of a DOMRect we need. Kept separate so tests can pass plain objects. */
 export interface BoxLike {
