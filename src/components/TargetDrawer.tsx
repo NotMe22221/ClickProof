@@ -21,6 +21,8 @@ const FIELDS: { key: keyof NormRect; label: string }[] = [
 export function TargetDrawer({ image, target, onChange }: Props) {
   const layerRef = useRef<HTMLDivElement>(null)
   const startRef = useRef<NormPoint | null>(null)
+  // On a touchscreen a finger also scrolls, so drawing by touch has to be switched on first.
+  const [touchDrawing, setTouchDrawing] = useState(false)
   const [draft, setDraft] = useState<NormRect | null>(null)
 
   const pointAt = (e: PointerEvent<HTMLDivElement>) => {
@@ -29,7 +31,7 @@ export function TargetDrawer({ image, target, onChange }: Props) {
   }
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return
+    if (e.button !== 0 || (e.pointerType === 'touch' && !touchDrawing)) return
     const p = pointAt(e)
     if (!p) return
     e.preventDefault()
@@ -52,7 +54,10 @@ export function TargetDrawer({ image, target, onChange }: Props) {
     if (!start || !p) return
     const r = rectFromPoints(start, p)
     // A tiny drag is probably an accidental click: keep the old target.
-    if (isUsableRect(r)) onChange(r)
+    if (isUsableRect(r)) {
+      onChange(r)
+      setTouchDrawing(false)
+    }
   }
 
   const shown = draft ?? target
@@ -65,10 +70,13 @@ export function TargetDrawer({ image, target, onChange }: Props) {
 
   return (
     <div className="drawer">
+      <button type="button" className="touch-only" aria-pressed={touchDrawing} onClick={() => setTouchDrawing((on) => !on)}>
+        {touchDrawing ? 'Drawing: drag over the right spot' : target ? 'Draw the target again' : 'Draw the target with my finger'}
+      </button>
       <ScreenshotFrame image={image} alt="Your screenshot. Drag on it to mark the target.">
         <div
           ref={layerRef}
-          className="draw-layer"
+          className={`draw-layer ${touchDrawing ? 'touch-drawing' : ''}`}
           data-testid="draw-layer"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

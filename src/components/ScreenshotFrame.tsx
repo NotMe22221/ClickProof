@@ -19,12 +19,15 @@ interface Props {
  */
 export function ScreenshotFrame({ image, alt, imgRef, onLoad, onError, onImageClick, children, className }: Props) {
   return (
-    <div className={`shot ${className ?? ''}`} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+    <div className={`shot ${className ?? ''}`}>
       <img
         ref={imgRef}
         src={image.dataUrl}
         alt={alt}
         draggable={false}
+        decoding="sync"
+        // Holds the space until the image has loaded; after that the image's own shape wins ("auto").
+        style={{ aspectRatio: `auto ${image.width} / ${image.height}` }}
         onLoad={onLoad}
         onError={onError}
         onClick={onImageClick}

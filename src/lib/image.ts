@@ -4,6 +4,13 @@ export const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 export const MAX_FILE_BYTES = 15 * 1024 * 1024
 /** Wider screenshots are scaled down so they fit in the browser's local storage. */
 export const MAX_STORED_WIDTH = 1600
+/** iPhones refuse to redraw pictures with more pixels than this, so very tall ones are scaled down too. */
+export const MAX_REDRAW_PIXELS = 16_000_000
+
+/** How much to shrink a picture (1 = not at all). Width and height always shrink together. */
+export function scaleFor(width: number, height: number): number {
+  return Math.min(1, MAX_STORED_WIDTH / width, Math.sqrt(MAX_REDRAW_PIXELS / (width * height)))
+}
 
 export function checkFile(file: { type: string; size: number }): string | null {
   if (!ACCEPTED_TYPES.includes(file.type)) return 'Please choose a PNG, JPEG or WebP screenshot.'
@@ -30,8 +37,9 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 /**
- * Read a screenshot from the founder's own computer. Nothing is uploaded:
+ * Read a screenshot from the founder's own computer. This does not upload anything:
  * the file is read by the browser and kept as a data URL in this tab and in localStorage.
+ * It leaves the browser only if the founder later publishes the study to a ClickProof server.
  */
 export async function readScreenshot(file: File): Promise<Screenshot> {
   const problem = checkFile(file)
@@ -41,20 +49,24 @@ export async function readScreenshot(file: File): Promise<Screenshot> {
   const w = img.naturalWidth
   const h = img.naturalHeight
   if (!w || !h) throw new Error('That image has no size.')
-  if (w <= MAX_STORED_WIDTH && file.size < 1.5 * 1024 * 1024) {
+  const scale = scaleFor(w, h)
+  // Small PNGs are kept exactly as they are. Everything else is redrawn, which also drops hidden
+  // camera data such as the place a photo was taken.
+  if (scale === 1 && file.type === 'image/png' && file.size < 1.5 * 1024 * 1024) {
     return { dataUrl: original, width: w, height: h, name: file.name }
   }
   // Scale down, keeping the same shape (aspect ratio), so normalized coordinates still match.
-  const scale = Math.min(1, MAX_STORED_WIDTH / w)
   const cw = Math.round(w * scale)
   const ch = Math.round(h * scale)
   const canvas = document.createElement('canvas')
   canvas.width = cw
   canvas.height = ch
   const ctx = canvas.getContext('2d')
-  if (!ctx) return { dataUrl: original, width: w, height: h, name: file.name }
+  if (!ctx) throw new Error('This browser could not prepare that screenshot. Try a smaller one.')
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, cw, ch)
   ctx.drawImage(img, 0, 0, cw, ch)
-  return { dataUrl: canvas.toDataURL('image/jpeg', 0.88), width: cw, height: ch, name: file.name }
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.88)
+  if (!dataUrl.startsWith('data:image/jpeg')) throw new Error('That screenshot is too large for this browser. Try a smaller one.')
+  return { dataUrl, width: cw, height: ch, name: file.name }
 }
