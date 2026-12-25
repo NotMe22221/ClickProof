@@ -1,0 +1,18 @@
+services:
+  clickproof:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CLICKPROOF_PORT:-3000}:3000"
+    volumes:
+      - clickproof-data:/data
+    environment:
+      # Set these in a file called .env next to this one. See docs/SELF_HOSTING.md.
+      PUBLISH_CODE: ${PUBLISH_CODE:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      MAX_IMAGE_MB: ${MAX_IMAGE_MB:-8}
+      MAX_STORAGE_MB: ${MAX_STORAGE_MB:-2000}
+      MAX_RESPONSES: ${MAX_RESPONSES:-2000}
+
+volumes:
+  clickproof-data:
