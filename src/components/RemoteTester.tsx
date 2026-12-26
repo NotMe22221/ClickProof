@@ -55,6 +55,11 @@ export function RemoteTester({ id }: { id: string }) {
       if (error.code === 'closed' || error.code === 'not_found' || error.code === 'full') {
         return setState({ name: 'problem', ...error })
       }
+      // The page sat open for over a day. Sending again can't work, so offer a fresh start instead.
+      if (error.code === 'session_gone') {
+        memory.remove(sessionKey(id))
+        return setState({ name: 'problem', code: error.code, message: 'This page was open too long, so your answer could not be saved. Please try once more.' })
+      }
       // "Already answered" after a retry means the first try did arrive.
       if (error.code !== 'already_answered') {
         return setState({ name: 'sending', start: data, result, error: error.message })

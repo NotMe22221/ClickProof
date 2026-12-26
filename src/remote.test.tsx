@@ -131,6 +131,17 @@ describe('tester link', () => {
     expect(sent[1].body).toEqual(sent[0].body)
   })
 
+  it('offers a fresh start when the page was open too long to save the answer', async () => {
+    replies['POST tester/abc/start'] = [[200, start()]]
+    replies['POST tester/abc/answer'] = [[404, { error: 'session_gone', message: '' }]]
+    render(<RemoteTester id="abc" />)
+    await begin()
+    fireEvent.click(screen.getByRole('button', { name: "I can't find it" }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }))
+    await screen.findByRole('button', { name: 'Loading…' })
+    expect(calls.at(-1)).toMatchObject({ call: 'POST tester/abc/start', body: {} })
+  })
+
   it.each([
     [410, 'closed', 'This test has ended'],
     [404, 'not_found', 'This test is no longer available'],

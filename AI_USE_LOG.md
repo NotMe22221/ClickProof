@@ -49,7 +49,7 @@ On the branch `opensource/shareable-tests` only. `main` and the live Vercel site
 - Claude wrote the Dockerfile, `docker-compose.yml`, CI workflow, issue templates, `README.md` (rewritten),
   `CONTRIBUTING.md`, `SECURITY.md`, `docs/SELF_HOSTING.md` and `docs/HOW_IT_MEASURES.md`. It moved the hackathon text
   from the README to `docs/HACKATHON.md`, and `PLAN.md` into `docs/`. The MIT license was requested by the user.
-- Claude ran the automated tests (99 passing), lint and build, and used a scripted Chromium browser against the real
+- Claude ran the automated tests (100 passing), lint and build, and used a scripted Chromium browser against the real
   server and the Docker container: publish, answer from a simulated phone by touch and from a desktop by keyboard, check
   that both clicks sit in the right place, close, and delete. The screenshots used were generated pictures, not shipped.
 - No real people have tested this version, and it was not tried in Safari, in Firefox or on a real phone.

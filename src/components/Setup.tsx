@@ -186,6 +186,8 @@ function VariantEditor({ type, questionMissing, variant, responseCount, onPatch,
   const missing = [...(questionMissing ? ['write a question'] : []), ...missingFrom(variant, type)]
   const ready = missing.length === 0
   const inputId = `file-${variant.id}`
+  // The same words the results page uses.
+  const label = `${type === 'preference' ? 'Version' : 'Test'} ${variant.id}`
 
   const onFile = async (file: File | undefined) => {
     if (!file) return
@@ -217,7 +219,7 @@ function VariantEditor({ type, questionMissing, variant, responseCount, onPatch,
     <article className="variant card" aria-labelledby={`h-${variant.id}`}>
       <header className="variant-head">
         <h3 id={`h-${variant.id}`}>
-          Test {variant.id}
+          {label}
           {variant.id === 'B' && type !== 'preference' && <span className="muted optional"> (optional)</span>}
         </h3>
         <span className="muted">{type !== 'preference' && `${responseCount} response(s) saved`}</span>
@@ -283,7 +285,7 @@ function VariantEditor({ type, questionMissing, variant, responseCount, onPatch,
           onClick={onDelete}
           disabled={!variant.image && !variant.task && !variant.target && responseCount === 0}
         >
-          Delete Test {variant.id}
+          Delete {label}
         </button>
       </div>
       {!ready && type !== 'preference' && <p className="muted small">To start: {missing.join(', ')}.</p>}
